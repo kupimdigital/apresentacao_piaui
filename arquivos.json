@@ -1,0 +1,291 @@
+{
+ "versao": "8717d1c30c",
+ "data": "2026-12-17T20:23",
+ "arquivos": [
+  {
+   "url": "icones/apple-touch-icon.png",
+   "tam": 52986,
+   "h": "f0a05c8c99a1"
+  },
+  {
+   "url": "icones/icone-192.png",
+   "tam": 59293,
+   "h": "f587f4a2cd7f"
+  },
+  {
+   "url": "icones/icone-512.png",
+   "tam": 361056,
+   "h": "8ba9eca3964f"
+  },
+  {
+   "url": "icones/icone-maskable-512.png",
+   "tam": 193206,
+   "h": "cb65f19a1329"
+  },
+  {
+   "url": "index.html",
+   "tam": 434958,
+   "h": "91e2c5b15525"
+  },
+  {
+   "url": "manifest.webmanifest",
+   "tam": 668,
+   "h": "e49b6e1c512b"
+  },
+  {
+   "url": "midia/aaro/aaro_p01.webp",
+   "tam": 51364,
+   "h": "c639b061293a"
+  },
+  {
+   "url": "midia/aaro/aaro_p02.webp",
+   "tam": 115148,
+   "h": "c11e4525e817"
+  },
+  {
+   "url": "midia/aaro/aaro_p03.webp",
+   "tam": 207178,
+   "h": "3a75d19912ba"
+  },
+  {
+   "url": "midia/aaro/aaro_p04.webp",
+   "tam": 123326,
+   "h": "613ee200a036"
+  },
+  {
+   "url": "midia/aaro/aaro_p05.webp",
+   "tam": 168930,
+   "h": "4fe2c01226e4"
+  },
+  {
+   "url": "midia/aaro/aaro_p06.webp",
+   "tam": 236660,
+   "h": "0a228a596ce7"
+  },
+  {
+   "url": "midia/aaro/aaro_p07.webp",
+   "tam": 111656,
+   "h": "0dfe2920e39d"
+  },
+  {
+   "url": "midia/aaro/aaro_p08.webp",
+   "tam": 94230,
+   "h": "04b5c4dacdfc"
+  },
+  {
+   "url": "midia/aaro/aaro_p09.webp",
+   "tam": 99922,
+   "h": "4b40b346c7e8"
+  },
+  {
+   "url": "midia/aaro/aaro_p10.webp",
+   "tam": 221166,
+   "h": "15b0b2236864"
+  },
+  {
+   "url": "midia/aaro/aaro_p11.webp",
+   "tam": 205306,
+   "h": "7e78b0ae9e56"
+  },
+  {
+   "url": "midia/aaro/aaro_p12.webp",
+   "tam": 239536,
+   "h": "9beb6183b853"
+  },
+  {
+   "url": "midia/aaro/aaro_p13.webp",
+   "tam": 51652,
+   "h": "d7287375c86d"
+  },
+  {
+   "url": "midia/aaro/aaro_p14.webp",
+   "tam": 160032,
+   "h": "afb76dd130d4"
+  },
+  {
+   "url": "midia/estrelas_longe.webp",
+   "tam": 59786,
+   "h": "bda3b6f6379a"
+  },
+  {
+   "url": "midia/estrelas_meio.webp",
+   "tam": 40296,
+   "h": "20fd81d81463"
+  },
+  {
+   "url": "midia/estrelas_perto.webp",
+   "tam": 36560,
+   "h": "7a49119904da"
+  },
+  {
+   "url": "midia/foto_alexandre.webp",
+   "tam": 49918,
+   "h": "134220cc45f1"
+  },
+  {
+   "url": "midia/fundo_abertura_rural.webp",
+   "tam": 118380,
+   "h": "305695efd842"
+  },
+  {
+   "url": "midia/fundo_abertura_rural_limpo.webp",
+   "tam": 91586,
+   "h": "60219b50c506"
+  },
+  {
+   "url": "midia/fundo_abertura_rural_obj.webp",
+   "tam": 76190,
+   "h": "9073ee5e8af0"
+  },
+  {
+   "url": "midia/fundo_consciencia_anim.mp4",
+   "tam": 2172554,
+   "h": "ee61077074ee"
+  },
+  {
+   "url": "midia/fundo_consciencia_anim.webp",
+   "tam": 193982,
+   "h": "9ff3878501f0"
+  },
+  {
+   "url": "midia/fundo_neblina.mp4",
+   "tam": 627654,
+   "h": "21eea5a82efc"
+  },
+  {
+   "url": "midia/fundo_neblina.webp",
+   "tam": 17608,
+   "h": "4d7326c4df30"
+  },
+  {
+   "url": "midia/fundo_radiotelescopios.webp",
+   "tam": 136038,
+   "h": "50ebb3228ad6"
+  },
+  {
+   "url": "midia/fundo_radiotelescopios_limpo.webp",
+   "tam": 118620,
+   "h": "54f9a31dbdb5"
+  },
+  {
+   "url": "midia/fundo_radiotelescopios_obj.webp",
+   "tam": 116568,
+   "h": "4be86c3cc5b9"
+  },
+  {
+   "url": "midia/fundo_terra_anim.mp4",
+   "tam": 7481458,
+   "h": "9691a7ba2146"
+  },
+  {
+   "url": "midia/fundo_terra_anim.webp",
+   "tam": 159234,
+   "h": "90df4d630cc5"
+  },
+  {
+   "url": "midia/fundo_via_lactea.mp4",
+   "tam": 2521842,
+   "h": "955962ce01e8"
+  },
+  {
+   "url": "midia/fundo_via_lactea.webp",
+   "tam": 68986,
+   "h": "f5356ddb279b"
+  },
+  {
+   "url": "midia/logo_braufonet.webp",
+   "tam": 193146,
+   "h": "7e4635aab10d"
+  },
+  {
+   "url": "midia/logo_cbu.webp",
+   "tam": 102064,
+   "h": "9b6cd93abe99"
+  },
+  {
+   "url": "midia/logo_nova_terra.svg",
+   "tam": 43204,
+   "h": "9d483733af8f"
+  },
+  {
+   "url": "midia/logo_ufopiaui.svg",
+   "tam": 15548,
+   "h": "5d704acad3c6"
+  },
+  {
+   "url": "midia/meditacao_b0.mp4",
+   "tam": 95063658,
+   "h": "41cd14f696a3"
+  },
+  {
+   "url": "midia/meditacao_b1.mp4",
+   "tam": 93020685,
+   "h": "f6112cc3fd7c"
+  },
+  {
+   "url": "midia/meditacao_b2.mp4",
+   "tam": 77923235,
+   "h": "c11ec6bc5a3f"
+  },
+  {
+   "url": "midia/meditacao_b3.mp4",
+   "tam": 84442204,
+   "h": "5dbf2e0d18c0"
+  },
+  {
+   "url": "midia/meditacao_b4.mp4",
+   "tam": 81417307,
+   "h": "6938a409e212"
+  },
+  {
+   "url": "midia/meditacao_b5.mp4",
+   "tam": 65900247,
+   "h": "dd6eebc967f8"
+  },
+  {
+   "url": "midia/meditacao_b6.mp4",
+   "tam": 77367398,
+   "h": "c737a383cc95"
+  },
+  {
+   "url": "midia/meditacao_b7.mp4",
+   "tam": 90766519,
+   "h": "ea4f43800623"
+  },
+  {
+   "url": "midia/qr_contato.png",
+   "tam": 100038,
+   "h": "0eeaa2771db8"
+  },
+  {
+   "url": "midia/transicao_t1_campo_ceu.mp4",
+   "tam": 2826324,
+   "h": "05f879714925"
+  },
+  {
+   "url": "midia/transicao_t1_ceu_campo.mp4",
+   "tam": 3258870,
+   "h": "318f794599db"
+  },
+  {
+   "url": "midia/transicao_t2_radiotelescopios_terra.mp4",
+   "tam": 3530237,
+   "h": "6ecdec3408e5"
+  },
+  {
+   "url": "midia/transicao_t2_terra_radiotelescopios.mp4",
+   "tam": 1559587,
+   "h": "e3752e9c0511"
+  },
+  {
+   "url": "midia/transicao_t3_ceu_nebulosa.mp4",
+   "tam": 524379,
+   "h": "0bedb9ad9a0e"
+  },
+  {
+   "url": "midia/transicao_t3_nebulosa_ceu.mp4",
+   "tam": 564092,
+   "h": "92492e632b4e"
+  }
+ ]
+}

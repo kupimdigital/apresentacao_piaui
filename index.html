@@ -5,6 +5,13 @@
 <title>UFOPiauí 2026 — O Fenômeno UFO e a Expansão da Consciência</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#06101C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="UFOPiauí 2026">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <!--
   AMOSTRA INICIAL — mesma estrutura da apresentação do CBU (palco 16:9, céu, retícula,
   cliques comandados pelo roteiro, tela do apresentador e visão geral), em um único arquivo
@@ -549,6 +556,82 @@ body.leg-on .med-video.on .med-leg{display:block}
 .pisca.lz{background:radial-gradient(circle,rgba(255,225,150,.65) 0%,rgba(255,190,90,.2) 45%,rgba(255,170,60,0) 72%)}
 @keyframes pisca{0%,100%{opacity:.4}45%{opacity:.62}70%{opacity:.48}}
 @keyframes fogo{0%{opacity:.55;transform:translate(-50%,-50%) scale(1)}20%{opacity:.7;transform:translate(-50%,-50%) scale(1.03)}40%{opacity:.6;transform:translate(-50%,-50%) scale(.99)}62%{opacity:.75;transform:translate(-50%,-50%) scale(1.04)}82%{opacity:.58;transform:translate(-50%,-50%) scale(1)}100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}}
+
+/* ---------- celular · dicas do menu · início · telas 1/2 · instalar (PWA) ---------- */
+html,body{-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none}
+body.celular{touch-action:none}
+body.mini #barra,body.mini #barra-esconde,body.mini #seta-menu,body.mini #toque-menu,body.mini #gire,body.mini #b-tela-cel,body.mini #toast,body.mini #pwa-modal,body.mini #setup-2{display:none!important}
+body.mini *,body.mini *::before,body.mini *::after{animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0s!important;transition-delay:0s!important}
+/* seta que aponta para o menu: só na primeira tela, na primeira vez */
+#seta-menu{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;width:58px;height:46px;display:flex;align-items:center;justify-content:center;background:rgba(8,19,31,.92);border:1px solid rgba(18,198,211,.4);border-radius:12px;color:var(--ac-cl);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s,visibility 0s linear .5s}
+#seta-menu.on{opacity:1;visibility:visible;transition:opacity .5s}
+#seta-menu svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:seta-baixo 1.6s ease-in-out infinite}
+@keyframes seta-baixo{0%,100%{transform:translateY(-5px);opacity:.5}50%{transform:translateY(5px);opacity:1}}
+/* botão do apresentador piscando em dourado (primeira tela, até o primeiro clique nele) */
+#barra button.dest.pisca{animation:dest-pisca 1.5s ease-in-out infinite;color:#fff3d6}
+@keyframes dest-pisca{0%,100%{background:rgba(242,180,94,.16);box-shadow:0 0 0 0 rgba(242,180,94,0)}50%{background:rgba(242,180,94,.62);box-shadow:0 0 18px 4px rgba(242,180,94,.65),inset 0 0 8px 1px rgba(255,226,170,.85)}}
+/* botão de instalar (vermelho da paleta, seta branca) */
+#barra button.inst{background:linear-gradient(180deg,#a23a4a,#7d2a39);color:#fff;border:1px solid rgba(242,128,143,.55)}
+#barra button.inst:hover{background:linear-gradient(180deg,#b84657,#8e3040)}
+#barra button.inst[aria-disabled=true]{cursor:default}
+#barra button.inst.instalado,#barra button.inst.instalado:hover{background:linear-gradient(180deg,#2f9e5f,#1f7a47);border-color:rgba(126,231,170,.6);color:#fff}
+#barra button.inst.baixando{animation:inst-pulso 1.2s ease-in-out infinite}
+@keyframes inst-pulso{50%{box-shadow:0 0 14px 2px rgba(242,128,143,.6)}}
+#toast{position:fixed;left:50%;bottom:118px;transform:translate(-50%,12px);z-index:105;max-width:min(540px,92vw);background:rgba(8,19,31,.96);border:1px solid rgba(18,198,211,.45);border-radius:10px;padding:10px 16px;font:500 15px/1.4 Inter,system-ui,sans-serif;color:var(--texto);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s linear .25s;pointer-events:none;text-align:center}
+#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s,transform .25s}
+#toast .tb{display:none;height:4px;border-radius:2px;background:rgba(18,198,211,.2);margin-top:8px;overflow:hidden}
+#toast .tb i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s}
+#pwa-modal{position:fixed;inset:0;z-index:230;background:rgba(0,6,14,.86);display:none;align-items:center;justify-content:center}
+#pwa-modal.on{display:flex}
+#pwa-modal .caixa-info{max-width:560px}
+#pwa-modal h1{font-size:24px}
+#pwa-modal .bts{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.btn.sec{background:transparent;color:var(--ac-cl);border:1px solid rgba(18,198,211,.5)}
+/* botão Início (volta à logo da abertura) dentro da visão geral */
+#v-inicio{position:absolute;right:110px;top:66px;z-index:2;display:flex;align-items:center;gap:12px;font:500 24px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ac-cl);background:rgba(18,198,211,.12);border:1px solid rgba(18,198,211,.5);border-radius:10px;padding:12px 26px;cursor:pointer}
+#v-inicio:hover{background:rgba(18,198,211,.26);color:#fff}
+#v-inicio svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#barra-esconde{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:101;width:44px;height:20px;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(8,19,31,.7);border:1px solid rgba(18,198,211,.3);border-radius:8px;color:var(--prata);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s linear .25s}
+#barra.on + #barra-esconde{opacity:.55;visibility:visible;pointer-events:auto;transition:opacity .25s}
+#barra.on + #barra-esconde:hover{opacity:1}
+#barra-esconde svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+body.celular #barra-esconde{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+/* celular */
+body.celular #barra{max-width:96vw;overflow-x:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+body.celular #barra button{flex:0 0 auto}
+body.celular #barra [data-cmd=apresentador]{display:none}
+body.celular #seta-menu{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#toque-menu{display:none;position:fixed;left:0;right:0;bottom:0;height:calc(54px + env(safe-area-inset-bottom,0px));z-index:98}
+body.celular #toque-menu{display:block}
+#b-tela-cel{display:none;position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:97;width:40px;height:40px;padding:0;border-radius:10px;border:1px solid rgba(18,198,211,.35);background:rgba(8,19,31,.55);color:var(--ac-cl);opacity:.45;align-items:center;justify-content:center}
+body.celular:not(.em-tela-cheia) #b-tela-cel{display:flex}
+#gire{display:none;position:fixed;inset:0;z-index:300;background:radial-gradient(ellipse at 50% 40%,#0D1E30,#000A16 70%);color:var(--texto);flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:14px}
+#gire.on{display:flex}
+#gire .g-ic{width:84px;height:84px;color:var(--ac-cl);animation:gira-cel 2.4s ease-in-out infinite}
+@keyframes gira-cel{0%,25%{transform:rotate(0)}60%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#gire .g-tit{font:500 28px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ac-cl)}
+#gire p{font:400 15px/1.5 Inter,system-ui,sans-serif;color:var(--suave);max-width:320px}
+/* tela 2 (a da apresentação) enquanto o apresentador posiciona as janelas */
+#setup-2{display:none;position:fixed;inset:0;z-index:400;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;text-align:center;padding:4vh 6vw;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#F5C477 0%,#D99A3F 46%,#8C5A18 100%);color:#5E0F1C}
+#setup-2.on{display:flex}
+#setup-2::before{content:'';position:absolute;inset:2.2vh;border:2px solid rgba(94,15,28,.55);border-radius:18px;pointer-events:none}
+#setup-2 .su-ret{position:absolute;width:min(92vh,80vw);height:min(92vh,80vw);left:50%;top:44%;transform:translate(-50%,-50%);fill:none;stroke:rgba(94,15,28,.22);stroke-width:.8}
+#setup-2 .su-kick{position:relative;font:500 clamp(14px,2.4vh,26px) Oswald,sans-serif;letter-spacing:.28em;text-transform:uppercase}
+#setup-2 .su-num{position:relative;font:600 clamp(120px,35vh,400px)/1 Oswald,sans-serif;color:#9E1B2E;text-shadow:0 0 .12em rgba(255,226,170,.6),0 .03em .06em rgba(60,6,14,.45)}
+#setup-2 .su-txt{position:relative;max-width:46em;font:500 clamp(15px,2.5vh,26px)/1.45 Inter,system-ui,sans-serif}
+#setup-2 .su-nota{position:relative;max-width:46em;font:400 clamp(12px,1.9vh,18px)/1.4 Inter,system-ui,sans-serif;opacity:.75}
+#setup-2 .su-btn{position:relative;font:600 clamp(16px,2.8vh,28px) Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:.7em 1.8em;border-radius:12px;border:2px solid #5E0F1C;background:#5E0F1C;color:#FFE3A8;cursor:pointer}
+#setup-2 .su-btn:hover{background:#7d1526}
+#setup-2 .su-nome{margin:.6vh 0 1.8vh;position:relative;display:flex;align-items:center;gap:.7em;padding-left:.2em;font:600 clamp(34px,8.5vh,92px)/1 Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#5E0F1C;text-shadow:0 .04em .08em rgba(255,226,170,.5)}
+#setup-2 .su-nome::before,#setup-2 .su-nome::after{content:'';width:2.2em;height:2px;background:currentColor;opacity:.45}
+#setup-2.sobre .su-nome{color:#fff;text-shadow:0 .04em .12em rgba(0,0,0,.6)}
+#setup-2.sobre{background:rgba(0,6,14,.42);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff}
+#setup-2.sobre::before{border-color:rgba(255,255,255,.4)}
+#setup-2.sobre .su-ret{stroke:rgba(255,255,255,.32)}
+#setup-2.sobre .su-num{color:#FF5A6B;text-shadow:0 0 .12em rgba(255,90,107,.55),0 .03em .06em rgba(0,0,0,.6)}
+#setup-2.sobre .su-btn{background:#F2B45E;border-color:#F2B45E;color:#3a0b14}
+#setup-2.sobre .su-btn:hover{background:#f7c677}
 </style>
 </head>
 <body>
@@ -564,7 +647,7 @@ body.leg-on .med-video.on .med-leg{display:block}
     <div class="ab-fundo" aria-hidden="true"><div class="ab-estrelas"></div><div class="ab-cintilas"></div><div class="ab-veu"></div><div class="zm"></div></div>
     <div class="logo-metal"><img src="midia/logo_braufonet.webp" alt="Braufonet · Brazil UFO Network" width="560" height="560"></div>
   </section>
-  <div id="visao"><div class="v-tit">Visão geral · escolha um ponto</div><div class="v-cols" id="v-cols"></div><div class="v-dica">clique num número para ir ao início do bloco, ou num item para ir direto à cena · Esc ou O fecha</div></div>
+  <div id="visao"><button id="v-inicio" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Início</button><div class="v-tit">Visão geral · escolha um ponto</div><div class="v-cols" id="v-cols"></div><div class="v-dica">clique num número para ir ao início do bloco, ou num item para ir direto à cena · Esc ou O fecha</div></div>
   <div id="preto"></div>
   <!-- SELO KUPIM DIGITAL: só no último slide -->
   <div id="kupim-badge-wrap">
@@ -591,7 +674,10 @@ body.leg-on .med-video.on .med-leg{display:block}
   <button data-cmd="preto" title="Tela preta (B)"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="currentColor"/></svg></button>
   <button data-cmd="legenda" id="b-leg" title="Legenda da meditação (liga/desliga)"><span class="cc">CC</span></button>
   <button data-cmd="ajuda" title="Ajuda (H)"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 114.1 1.9c-.9.7-1.7 1.2-1.7 2.4"/><path d="M12 17.2v.1"/></svg></button>
+  <button data-cmd="instalar" id="b-inst" class="inst" type="button" title="Instalar o app UFOPiauí 2026 (funciona offline)"><svg class="ic" viewBox="0 0 24 24" style="stroke:#fff"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button>
 </div>
+
+<button id="barra-esconde" type="button" aria-label="Esconder o menu" title="Esconder o menu"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
 
 <div id="ajuda" class="oculta">
   <div class="caixa-info">
@@ -603,29 +689,50 @@ body.leg-on .med-video.on .med-leg{display:block}
           <span><kbd>→</kbd> <kbd>PgDn</kbd> <kbd>Espaço</kbd> clique</span><span>avançar (o clicker usa PgDn)</span>
           <span><kbd>←</kbd> <kbd>PgUp</kbd> botão direito</span><span>voltar (o clicker usa PgUp)</span>
           <span><kbd>B</kbd> <kbd>.</kbd></span><span>tela preta (liga/desliga)</span>
-          <span><kbd>Home</kbd> <kbd>End</kbd></span><span>início / fim</span>
+          <span><kbd>Home</kbd> <kbd>End</kbd></span><span>voltar à logo da abertura / ir ao fim</span>
         </div>
       </div>
       <div>
         <h2>Explorar</h2>
         <div class="teclas">
           <span><kbd>Esc</kbd> <kbd>O</kbd></span><span>visão geral: pule para qualquer bloco ou cena</span>
-          <span><kbd>P</kbd></span><span>tela do apresentador (roteiro com as marcas amarelas, cronômetro e próxima cena)</span>
+          <span><kbd>P</kbd></span><span>tela do apresentador (roteiro, cronômetro e miniaturas da tela atual e da próxima)</span>
           <span><kbd>F</kbd></span><span>tela cheia</span>
           <span><kbd>H</kbd></span><span>esta ajuda</span>
         </div>
       </div>
     </div>
     <p class="nota">Na abertura, avance uma vez para ativar a tela cheia e outra vez para começar a palestra.</p>
+    <p class="nota">No celular: toque na metade direita (ou deslize para a esquerda) para avançar; toque na metade esquerda (ou deslize para a direita) para voltar; toque na faixa de baixo da tela para abrir o menu.</p>
     <p class="nota">Durante uma transição de fundo: com três cliques (ou toques no clicker) o conteúdo do próximo slide já aparece e o fundo continua normalmente — a partir daí os cliques seguem a apresentação sem esperar o fundo. O fundo nunca pula: se o conteúdo estiver um slide à frente ele acelera 1,5x, dois ou mais, 2x. Sem os três cliques, seis cliques aceleram o fundo 1,5x.</p>
     <p class="nota">Meditação guiada (vídeo embutido, funciona offline): clique, espaço ou PageDown pausa e retoma; <kbd>E</kbd> encerra antes do fim; ao terminar, passa sozinho. Mova o mouse até a parte de baixo da tela para ver a barra de controles.</p>
     <div style="display:flex;justify-content:flex-end;margin-top:20px"><button class="btn" id="ajuda-fechar">Fechar</button></div>
   </div>
 </div>
 
+<div id="seta-menu" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+<div id="toque-menu" aria-hidden="true"></div>
+<button id="b-tela-cel" type="button" aria-label="Tela cheia" title="Tela cheia"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<div id="gire" role="alert"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><div class="g-tit">Gire o celular</div><p>A apresentação é na horizontal. Se não girar sozinho, desbloqueie a rotação do celular e gire-o de lado.</p></div>
+<div id="toast" role="status"><span id="toast-txt"></span><span class="tb"><i></i></span></div>
+<div id="pwa-modal"><div class="caixa-info"><h1 id="pm-tit"></h1><div id="pm-txt"></div><div class="bts" id="pm-bts"></div></div></div>
+<div id="setup-2">
+  <svg class="su-ret" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46"/><circle r="30"/><path d="M0-50V-34M0 34V50M-50 0H-34M34 0H50"/></svg>
+  <div class="su-kick">Tela 2 · Projetor</div>
+  <div class="su-num">2</div>
+  <div class="su-nome">Apresentação</div>
+  <p class="su-txt">Após posicionar as duas telas, clique no botão <b>“Iniciar apresentação”</b> para continuar. As telas entram em tela cheia e a apresentação começa na tela com a logo da Braufonet.</p>
+  <button id="setup-ok" class="su-btn" type="button">Iniciar apresentação</button>
+  <p class="su-nota">O navegador só libera a tela cheia com um clique em cada janela: depois de iniciar, dê um clique também na outra tela.</p>
+</div>
+
 <script>
 (function () {
 'use strict';
+/* miniatura = esta mesma página dentro da tela do apresentador (#miniatura); celular = tela de toque pequena */
+const MINI = location.hash.indexOf('miniatura') >= 0;
+const CELULAR = (() => { try { return matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600; } catch (e) { return false; } })();
+if (MINI) HTMLMediaElement.prototype.play = function () { return Promise.resolve(); };   // miniatura é só imagem: não toca vídeo nem baixa os vídeos
 const P = (x, y, w, h) => `left:${x}px;top:${y}px;${w ? `width:${w}px;` : ''}${h ? `height:${h}px;` : ''}`;
 const RET = (cls = '') => `<svg class="ret ${cls}" viewBox="-50 -50 100 100"><circle r="46"/><circle r="30"/><path d="M0-50V-34M0 34V50M-50 0H-34M34 0H50"/></svg>`;
 const kicker = (t, s = 0) => `<div class="abs kicker" data-s="${s}" style="${P(110, 90)}">${RET('mini')}<span>${t}</span></div>`;
@@ -1220,6 +1327,7 @@ CENAS.forEach((c, i) => {
   const b = BG_IMG[c.idRoteiro];
   if (b) { c.fundoImg = b[0]; c.veu = b[1]; }
   c.id = String(i + 1).padStart(2, '0');
+  if (MINI) c.html = c.html.replace(/(<video\b[^>]*?)\s+src="[^"]*"/g, '$1');
 });
 
 const TRANSICOES = new Map();
@@ -1291,7 +1399,7 @@ const PLX_OFF = { terra: [0, 40, 20], radiotelescopios: [210, 120, 60], abertura
     const d = document.createElement('div'); d.className = 'fg' + (k === 'preto' ? ' preto' : '') + (k === 'consciencia_anim' ? ' lento' : '');
     if (k !== 'preto' && k !== 'estrelado') d.style.backgroundImage = `url(midia/fundo_${k}.webp)`;
     if (k === 'abertura_rural') d.innerHTML = '<div class="pisca fogo" style="left:1410px;top:830px;width:230px;height:230px;--d:4.2s;--a:0s"></div><div class="pisca tenda" style="left:1573px;top:811px;width:150px;height:150px;--d:9s;--a:-2s"></div><div class="pisca tenda" style="left:1662px;top:821px;width:150px;height:150px;--d:10.5s;--a:-5s"></div><div class="pisca lz" style="left:1601px;top:815px;width:46px;height:46px;--d:6s;--a:-1.5s"></div><div class="pisca lz" style="left:1598px;top:760px;width:26px;height:26px;--d:5.0s;--a:-0.0s"></div><div class="pisca lz" style="left:1606px;top:763px;width:26px;height:26px;--d:5.9s;--a:-1.3s"></div><div class="pisca lz" style="left:1615px;top:768px;width:26px;height:26px;--d:6.8s;--a:-2.6s"></div><div class="pisca lz" style="left:1625px;top:772px;width:26px;height:26px;--d:7.7s;--a:-3.9s"></div><div class="pisca lz" style="left:1633px;top:774px;width:26px;height:26px;--d:5.1s;--a:-0.2s"></div><div class="pisca lz" style="left:1643px;top:775px;width:26px;height:26px;--d:6.0s;--a:-1.5s"></div><div class="pisca lz" style="left:1649px;top:775px;width:26px;height:26px;--d:6.9s;--a:-2.8s"></div><div class="pisca lz" style="left:1658px;top:775px;width:26px;height:26px;--d:7.8s;--a:-4.1s"></div><div class="pisca lz" style="left:1668px;top:773px;width:26px;height:26px;--d:5.2s;--a:-0.4s"></div><div class="pisca lz" style="left:1676px;top:770px;width:26px;height:26px;--d:6.1s;--a:-1.7s"></div><div class="pisca lz" style="left:1685px;top:768px;width:26px;height:26px;--d:7.0s;--a:-3.0s"></div><div class="pisca lz" style="left:1692px;top:764px;width:26px;height:26px;--d:7.9s;--a:-4.3s"></div>';
-    if (k === 'neblina' || k === 'via_lactea' || k === 'terra_anim' || k === 'consciencia_anim') { const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.src = `midia/fundo_${k}.mp4`; d.appendChild(v); }
+    if (k === 'neblina' || k === 'via_lactea' || k === 'terra_anim' || k === 'consciencia_anim') { const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); if (!MINI) v.src = `midia/fundo_${k}.mp4`; d.appendChild(v); }
     if (PLX[k]) {
       d.style.backgroundImage = `url(midia/fundo_${k}_limpo.webp)`;
       d.insertAdjacentHTML('afterbegin', `<div class="plx" style="--pm:${PLX[k]}"><i class="l" style="--a:${-PLX_OFF[k][0]}s"></i><i class="m" style="--a:${-PLX_OFF[k][1]}s;--b:-3s"></i><i class="p" style="--a:${-PLX_OFF[k][2]}s;--b:-1s"></i></div><div class="fgc" style="background-image:url(midia/fundo_${k}_obj.webp)"></div>`);
@@ -1615,15 +1723,24 @@ function fechaAbertura() {
   abertura = null;
   aberturaEl.classList.add('fechada');
   aberturaEl.setAttribute('aria-hidden', 'true');
+  if (!MINI) { LS.set('ufopiaui-dica-1', '1'); dicas(); }   // a seta e o brilho dourado só valem na primeira vez na primeira tela
 }
 
-function proxima() {
-  if (abertura === 'logo') {
-    abertura = 'pronta';
-    if (!document.fullscreenElement) telaCheia();
-    return;
+function pedeTelaCheia() {
+  const el = document.documentElement, f = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!f) return Promise.reject(new Error('sem tela cheia'));
+  try { const r = f.call(el); return r && r.then ? r : Promise.resolve(); } catch (e) { return Promise.reject(e); }
+}
+function proxima(dePres) {
+  if (abertura) {
+    /* na logo: o primeiro avançar só liga a tela cheia (sem passar o slide); já em tela cheia, avança.
+       Se vier do painel do apresentador (outra janela) ou se o aparelho não tiver tela cheia, avança direto. */
+    if (!document.fullscreenElement && !document.webkitFullscreenElement && !dePres) {
+      pedeTelaCheia().catch(() => { if (abertura) vai(0, true); });
+      return;
+    }
+    vai(0, true); return;
   }
-  if (abertura === 'pronta') { vai(0, true); return; }
   if (contaCliqueTransicao()) return;
   if (CENAS[cenaAtual].creditosStep === PASSOS[idx][1]) { const c = CENAS[cenaAtual]; if (++c._cc >= 5) c.acelera(); return; }
   if (medTocando()) {                                   // na meditação: 1 clique pausa/retoma; 5 cliques seguidos pulam o vídeo
@@ -1634,8 +1751,12 @@ function proxima() {
   else if (idx === PASSOS.length - 1) { if (++fimCliques >= 3 && document.fullscreenElement) document.exitFullscreen(); }
   else mudaPasso(idx + 1);
 }
-function anterior() { if (!abertura && !contaCliqueTransicao()) mudaPasso(idx - 1); }
-const irCena = (ci) => { if (!transicao) vai(PASSOS.findIndex(p => p[0] === ci), true); };
+function anterior() {
+  if (abertura || contaCliqueTransicao()) return;
+  if (idx === 0) { voltaLogo(); return; }          // voltar no primeiro clique da apresentação leva de volta à logo da Braufonet
+  mudaPasso(idx - 1);
+}
+const irCena = (ci) => { limpaTransicao(); vai(PASSOS.findIndex(p => p[0] === ci), true); };   // a visão geral sempre leva ao ponto escolhido, mesmo no meio de uma transição
 
 /* visão geral */
 function montaVisao() {
@@ -1652,49 +1773,221 @@ function atualizaVisao() {
 }
 const visao = (on = !$('#visao').classList.contains('on')) => $('#visao').classList.toggle('on', on);
 
-/* tela do apresentador (janela separada, com as marcas amarelas) */
+/* tela do apresentador (janela separada): roteiro com as marcas + miniatura da tela atual e da próxima */
 let pres = null;
+const urlMini = () => location.href.split('#')[0].replace(/\?.*$/, '') + '#miniatura';
 function abrePres() {
-  if (pres && !pres.closed) { pres.focus(); return; }
+  LS.set('ufopiaui-dica-2', '1'); dicas();
+  if (pres && !pres.closed) { pres.focus(); mostraSetup(false); return; }
   pres = window.open('', 'apresentador_ufopiaui', 'width=1200,height=780');
   if (!pres) { alert('O navegador bloqueou a janela do apresentador. Permita pop-ups para este arquivo.'); return; }
+  const RETSVG = '<svg class="su-ret" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46"/><circle r="30"/><path d="M0-50V-34M0 34V50M-50 0H-34M34 0H50"/></svg>';
   pres.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Apresentador — UFOPiauí</title><style>
-  *{box-sizing:border-box;margin:0;padding:0}body{background:#06101C;color:#E8EEF3;font-family:Inter,system-ui,sans-serif;display:grid;grid-template-columns:1fr 360px;height:100vh;overflow:hidden}
-  #rot{padding:34px 40px;overflow:auto;font-size:25px;line-height:1.6}#rot p{margin-bottom:16px}
-  #rot .mk{border-radius:4px;padding:1px 4px}#rot .mk.feito{color:#8193a6;background:rgba(255,214,0,.08)}#rot .mk.atual{background:#FFD600;color:#111;box-shadow:0 0 0 3px rgba(255,214,0,.35)}#rot .mk.futuro{box-shadow:inset 0 -3px 0 #FFD600}
-  aside{background:#0B1928;border-left:1px solid #1d3a52;padding:26px;display:flex;flex-direction:column;gap:18px}
-  h1{font:600 26px Oswald,Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#7BE8F0}h2{font:500 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:#93A3B6;margin-bottom:6px}
-  .big{font:600 40px ui-monospace,monospace;color:#fff}.prox{font-size:18px;color:#cfe}.nota{font-size:16px;line-height:1.45;color:#ffe9a8;background:rgba(255,214,0,.08);border-left:3px solid #FFD600;padding:10px 12px}
-  .bts{display:flex;gap:8px;margin-top:auto}.bts button{flex:1;padding:14px;font-size:20px;border:0;border-radius:8px;background:#12C6D3;color:#00121a;font-weight:700;cursor:pointer}.bts button.sec{background:#1d3a52;color:#fff}
-  </style></head><body><div id="rot"></div><aside><div><h2>Cena</h2><h1 id="nome"></h1><div id="pos" style="color:#93A3B6;margin-top:6px"></div></div>
-  <div><h2>Tempo de palestra</h2><div class="big" id="crono">00:00</div><div id="hora" style="color:#93A3B6"></div></div>
-  <div><h2>Condução</h2><div class="nota" id="nota"></div></div><div><h2>Próxima cena</h2><div class="prox" id="prox"></div></div>
-  <div class="bts"><button class="sec" id="b-prev">◀</button><button id="b-next">▶</button></div></aside></body></html>`);
+  *{box-sizing:border-box;margin:0;padding:0}body{background:#06101C;color:#E8EEF3;font-family:Inter,system-ui,sans-serif;display:grid;grid-template-columns:1fr clamp(380px,32vw,620px);height:100vh;overflow:hidden}
+  #rot{padding:34px 40px 130px;overflow:auto;font-size:var(--fs,32px);line-height:1.6;scrollbar-color:rgba(147,163,182,.35) transparent}
+  #rot p{margin:0 0 .5em;padding:.3em .6em;border-left:4px solid transparent;border-radius:8px;color:#8193a6;transition:background .35s,color .35s,border-color .35s}
+  #rot p.pa{color:#F2F6F9;background:rgba(18,198,211,.09);border-left-color:#12C6D3}
+  #rot .mk{border-radius:4px;padding:1px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  #rot .mk.feito{color:#66798d;background:rgba(255,214,0,.05)}
+  #rot .mk.atual{background:#FFD600;color:#111;font-weight:600;box-shadow:0 0 0 4px rgba(255,214,0,.38)}
+  #rot .mk.futuro{box-shadow:inset 0 -3px 0 #FFD600}
+  #rot .mk.prox{animation:pxm 1.3s ease-in-out infinite}
+  @keyframes pxm{50%{background:rgba(255,214,0,.28)}}
+  @media (prefers-reduced-motion:reduce){#rot .mk.prox{animation:none}}
+  aside{background:#0B1928;border-left:1px solid #1d3a52;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden}
+  h1{font:600 22px Oswald,Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#7BE8F0}h2{font:500 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:#93A3B6;margin-bottom:6px}
+  .mini{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000;border:1px solid #1d3a52;border-radius:4px}.mini.p{width:55%}
+  .mini iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;pointer-events:none}
+  .tempo{display:flex;align-items:baseline;gap:14px}.big{font:600 34px ui-monospace,monospace;color:#fff}
+  /* barra retrátil: mesmo visual e ordem do menu da apresentação */
+  #barra{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);display:flex;align-items:center;gap:6px;padding:8px 10px;background:rgba(8,19,31,.92);border:1px solid rgba(18,198,211,.4);border-radius:12px;z-index:30;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  #barra.on{transform:translate(-50%,0)}
+  #barra button{width:46px;height:42px;border:0;border-radius:8px;background:transparent;color:#dfe7ee;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  #barra button:hover{background:rgba(18,198,211,.18)}
+  #barra button.t{font:700 17px Inter,system-ui,sans-serif}
+  #barra button.lig{background:rgba(18,198,211,.2);color:#7BE8F0}
+  #barra button.leg-ativa{background:rgba(255,212,0,.22);color:#ffd400}
+  .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .cc{font:700 15px/1 ui-monospace,monospace;border:2px solid currentColor;border-radius:5px;padding:3px 4px;letter-spacing:.5px}
+  #barra-esconde,#barra-abre{position:fixed;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;padding:0;color:#93A3B6;background:rgba(8,19,31,.7);border:1px solid rgba(18,198,211,.3);cursor:pointer}
+  #barra-esconde{bottom:82px;z-index:31;width:44px;height:20px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .25s}
+  #barra.on ~ #barra-esconde{opacity:.75;pointer-events:auto}#barra.on ~ #barra-esconde:hover{opacity:1}
+  #barra-abre{bottom:3px;z-index:29;width:54px;height:16px;border-radius:8px 8px 0 0;opacity:.35;transition:opacity .25s}
+  #barra-abre:hover{opacity:.9}#barra.on ~ #barra-abre{opacity:0;pointer-events:none}
+  #barra-esconde svg,#barra-abre svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  #dica-fs{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:32;background:rgba(8,19,31,.94);border:1px solid rgba(18,198,211,.4);color:#E8EEF3;font:600 15px Inter,system-ui,sans-serif;padding:7px 14px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}#dica-fs.on{opacity:1}
+  /* modo foco: sem mexer o mouse, some o cursor e o que não é roteiro, miniatura ou relógio fica apagado */
+  .info,aside h2{transition:opacity .4s,filter .4s}
+  body.foco,body.foco *{cursor:none !important}
+  body.foco .info,body.foco aside h2{opacity:.2;filter:grayscale(1)}
+  #setup{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;text-align:center;padding:4vh 6vw;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#6B1626 0%,#3A0D17 52%,#14050A 100%);color:#FFE6E8}
+  .su-nome{margin:.6vh 0 1.8vh;position:relative;display:flex;align-items:center;gap:.7em;padding-left:.2em;font:600 clamp(34px,8.5vh,92px)/1 Oswald,Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#FFE9A8;text-shadow:0 .04em .12em rgba(0,0,0,.5)}
+  .su-nome::before,.su-nome::after{content:'';width:2.2em;height:2px;background:currentColor;opacity:.45}
+  #setup.off{display:none}#setup.sobre{background:rgba(6,16,28,.42);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}#setup.sobre::before{border-color:rgba(255,216,74,.45)}#setup.sobre .su-ret{stroke:rgba(255,216,74,.32)}#setup::before{content:'';position:absolute;inset:2.2vh;border:2px solid rgba(242,128,143,.5);border-radius:18px;pointer-events:none}
+  .su-ret{position:absolute;width:min(92vh,80vw);height:min(92vh,80vw);left:50%;top:44%;transform:translate(-50%,-50%);fill:none;stroke:rgba(242,128,143,.2);stroke-width:.8}
+  .su-kick{position:relative;font:500 clamp(14px,2.4vh,26px) Oswald,Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#F2B45E}
+  .su-num{position:relative;font:600 clamp(120px,35vh,400px)/1 Oswald,Inter,sans-serif;color:#FFD84A;text-shadow:0 0 .14em rgba(255,216,74,.45),0 .03em .06em rgba(0,0,0,.5)}
+  .su-txt{position:relative;max-width:46em;font:500 clamp(15px,2.5vh,26px)/1.45 Inter,system-ui,sans-serif}
+  .su-nota{position:relative;max-width:46em;font:400 clamp(12px,1.9vh,18px)/1.4 Inter,system-ui,sans-serif;opacity:.7}
+  .su-btn{position:relative;font:600 clamp(16px,2.8vh,28px) Oswald,Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:.7em 1.8em;border-radius:12px;border:2px solid #FFD84A;background:#FFD84A;color:#3A0D17;cursor:pointer}
+  </style></head><body><div id="rot"></div><aside>
+  <div class="info"><h2>Cena</h2><h1 id="nome"></h1><div id="pos" style="color:#93A3B6;margin-top:4px;font-size:14px"></div></div>
+  <div><h2>Na tela agora</h2><div class="mini" id="m-agora"><iframe id="f-agora" src="${urlMini()}"></iframe></div></div>
+  <div><h2>Próximo clique</h2><div class="mini p" id="m-prox"><iframe id="f-prox" src="${urlMini()}"></iframe></div></div>
+  <div class="tempo"><div><h2>Tempo de palestra</h2><div class="big" id="crono">00:00</div></div><div id="hora" style="color:#93A3B6"></div></div>
+  </aside>
+  <div id="barra"><button id="b-prev" title="Voltar (←)">◀</button><button id="b-next" title="Avançar (→)">▶</button><button id="b-menos" class="t" title="Texto menor (−)">A−</button><button id="b-mais" class="t" title="Texto maior (+)">A+</button><button id="b-visao" title="Visão geral (O)"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button id="b-tela" title="Tela cheia desta janela (F)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="b-preto" title="Tela preta (B)"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="currentColor"/></svg></button><button id="b-leg" title="Legenda da meditação (liga/desliga)"><span class="cc">CC</span></button></div><button id="barra-esconde" type="button" aria-label="Esconder a barra" title="Esconder a barra"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button id="barra-abre" type="button" aria-label="Mostrar a barra" title="Mostrar a barra"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><div id="dica-fs"></div>
+  <div id="setup">${RETSVG}<div class="su-kick">Tela 1 · Apresentador</div><div class="su-num">1</div><div class="su-nome">Roteiro</div>
+  <p class="su-txt">Após posicionar as duas telas, clique no botão <b>“Iniciar apresentação”</b> para continuar. As telas entram em tela cheia e a apresentação começa na tela com a logo da Braufonet.</p>
+  <button id="setup-ok" class="su-btn" type="button">Iniciar apresentação</button>
+  <p class="su-nota">O navegador só libera a tela cheia com um clique em cada janela: depois de iniciar, dê um clique também na outra tela.</p></div></body></html>`);
+  try {   // a janela do apresentador usa as mesmas fontes (Oswald) da apresentação
+    const regras = []; for (const f of document.styleSheets) for (const r of f.cssRules) if (r.type === CSSRule.FONT_FACE_RULE) regras.push(r.cssText);
+    const st = pres.document.createElement('style'); st.textContent = regras.join('\n'); pres.document.head.appendChild(st);
+  } catch (e) {}
   pres.document.close();
-  pres.document.addEventListener('keydown', teclas);
-  pres.document.getElementById('b-next').onclick = proxima;
-  pres.document.getElementById('b-prev').onclick = anterior;
+  presCena = -1; rolagemManual = 0;
+  const D = pres.document, P = id => D.getElementById(id);
+  const vivo = () => pres && !pres.closed && pres.document === D;
+  const ICO_ENT = '<svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const ICO_SAI = '<svg class="ic" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  let fsOn = false;
+  /* tamanho do texto do roteiro (A− / A+): guardado no navegador */
+  const FS_MIN = 18, FS_MAX = 56;
+  let fs = parseInt(LS.get('ufopiaui-fs'), 10); if (!(fs >= FS_MIN && fs <= FS_MAX)) fs = 32;
+  let tDica = 0;
+  const poeFs = (v, avisa) => {
+    fs = Math.max(FS_MIN, Math.min(FS_MAX, v)); D.body.style.setProperty('--fs', fs + 'px'); LS.set('ufopiaui-fs', String(fs));
+    P('b-menos').title = 'Texto menor (−) · ' + fs + ' px'; P('b-mais').title = 'Texto maior (+) · ' + fs + ' px';
+    rolaAtual(D, true);
+    if (avisa) { const t = P('dica-fs'); t.textContent = 'Texto: ' + fs + ' px'; t.classList.add('on'); clearTimeout(tDica); tDica = setTimeout(() => t.classList.remove('on'), 1200); }
+  };
+  poeFs(fs, false);
+  /* barra retrátil */
+  const barra = P('barra'); let tB = 0, sobreBarra = false;
+  const escondeB = () => { clearTimeout(tB); sobreBarra = false; barra.classList.remove('on'); };
+  const mostraB = ms => {
+    if (!vivo() || !P('setup').classList.contains('off')) return;
+    barra.classList.add('on'); clearTimeout(tB);
+    if (ms) tB = setTimeout(() => { if (!vivo()) return; if (sobreBarra) mostraB(1500); else escondeB(); }, ms);
+  };
+  mostraBarraP = mostraB;
+  barra.addEventListener('mouseenter', () => { sobreBarra = true; clearTimeout(tB); });
+  barra.addEventListener('mouseleave', () => { sobreBarra = false; mostraB(1500); });
+  P('barra-abre').onclick = () => mostraB(4000);
+  P('barra-esconde').onclick = escondeB;
+  barra.querySelectorAll('button').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));   // a tecla Espaço do clicker não reaciona o botão clicado
+  /* modo foco */
+  let foco = false, mouse = null, ancora = null, tFoco = 0;
+  const poeFoco = v => { if (v && !P('setup').classList.contains('off')) v = false; if (v === foco) return; foco = v; D.body.classList.toggle('foco', v); };
+  const agendaFoco = () => { clearTimeout(tFoco); tFoco = setTimeout(() => { if (!vivo()) return; if (sobreBarra) agendaFoco(); else entraFoco(); }, 5000); };
+  function entraFoco() { escondeB(); poeFoco(true); ancora = mouse; agendaFoco(); }
+  const acordaFoco = () => { poeFoco(false); agendaFoco(); };
+  D.addEventListener('mousemove', e => {
+    mouse = { x: e.clientX, y: e.clientY };
+    if (e.clientY > pres.innerHeight - 90) { acordaFoco(); mostraB(3000); return; }
+    if (!foco) { agendaFoco(); return; }
+    if (!ancora) { ancora = mouse; return; }
+    if (Math.hypot(mouse.x - ancora.x, mouse.y - ancora.y) > 40) acordaFoco();
+  });
+  D.addEventListener('mousedown', () => { if (foco) acordaFoco(); }, true);
+  agendaFoco();
+  /* rolagem do roteiro: parar de seguir por 6 s quando a pessoa rola à mão */
+  ['wheel', 'touchmove'].forEach(ev => P('rot').addEventListener(ev, () => { rolagemManual = Date.now(); }, { passive: true }));
+  /* estado dos botões (tela preta, visão geral, legenda, tela cheia) */
+  estadoBarraP = () => { try {
+    if (!vivo()) return;
+    P('b-preto').classList.toggle('lig', $('#preto').classList.contains('on'));
+    P('b-visao').classList.toggle('lig', $('#visao').classList.contains('on'));
+    P('b-leg').classList.toggle('leg-ativa', document.body.classList.contains('leg-on'));
+    const f = !!D.fullscreenElement;
+    if (f !== fsOn) { fsOn = f; P('b-tela').innerHTML = f ? ICO_SAI : ICO_ENT; P('b-tela').title = f ? 'Sair da tela cheia (F)' : 'Tela cheia desta janela (F)'; }
+  } catch (e) {} };
+  D.addEventListener('fullscreenchange', estadoBarraP);
+  const telaCheiaP = () => { try { D.fullscreenElement ? D.exitFullscreen() : D.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
+  const apos = () => { atualizaMinis(); estadoBarraP(); mostraB(3000); };
+  P('b-prev').onclick = () => { anterior(); entraFoco(); };
+  P('b-next').onclick = () => { proxima(true); entraFoco(); };
+  P('b-menos').onclick = () => { poeFs(fs - 2, true); mostraB(3000); };
+  P('b-mais').onclick = () => { poeFs(fs + 2, true); mostraB(3000); };
+  P('b-visao').onclick = () => { CMD.visao(); apos(); };
+  P('b-tela').onclick = () => { telaCheiaP(); mostraB(3000); };
+  P('b-preto').onclick = () => { CMD.preto(); apos(); };
+  P('b-leg').onclick = () => { CMD.legenda(); apos(); };
+  D.addEventListener('keydown', e => {
+    const k = e.key;
+    if (setupAtivo) return;
+    if (k === 'f' || k === 'F') { e.preventDefault(); telaCheiaP(); return; }
+    if (k === '+' || k === '=') { poeFs(fs + 2, true); return; }
+    if (k === '-' || k === '_') { poeFs(fs - 2, true); return; }
+    if (k === 'Escape') return;                                   // Esc só sai da tela cheia do navegador; não abre a visão geral
+    if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown', 'ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].includes(k)) entraFoco();
+    teclas(e, true);
+    setTimeout(estadoBarraP, 60);
+  });
+  const escalaMinis = () => { try { ['m-agora', 'm-prox'].forEach(id => { const m = pres.document.getElementById(id); m.firstElementChild.style.transform = `scale(${m.clientWidth / 1920})`; }); } catch (e) {} };
+  pres.addEventListener('resize', escalaMinis); escalaMinis();
+  ['f-agora', 'f-prox'].forEach(id => pres.document.getElementById(id).addEventListener('load', () => { escalaMinis(); setTimeout(atualizaMinis, 400); }));
+  mostraSetup(true);
   atualizaPres();
 }
+/* telas 1 e 2: na logo, fundo vermelho/dourado e "Iniciar"; fora dela, só o número e os traços sobre a tela atual desfocada e "Continuar" */
+function mostraSetup(novo) {
+  if (!pres || pres.closed) return;
+  const d = pres.document, sobre = !abertura;
+  setupAtivo = true; dicas();
+  const m = $('#setup-2'), sp = d.getElementById('setup'), okP = d.getElementById('setup-ok');
+  m.classList.add('on'); m.classList.toggle('sobre', sobre);
+  sp.classList.remove('off'); sp.classList.toggle('sobre', sobre);
+  const rot = sobre ? 'Continuar apresentação' : 'Iniciar apresentação';
+  const txt = sobre
+    ? 'Após posicionar as duas telas, clique no botão <b>“Continuar apresentação”</b> para retomar de onde parou. As telas entram em tela cheia.'
+    : 'Após posicionar as duas telas, clique no botão <b>“Iniciar apresentação”</b> para continuar. As telas entram em tela cheia e a apresentação começa na tela com a logo da Braufonet.';
+  [m, sp].forEach(el => { el.querySelector('.su-txt').innerHTML = txt; });
+  $('#setup-ok').textContent = rot; okP.textContent = rot;
+  okP.onclick = () => { try { pres.document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} fimSetup(); };
+  if (novo) d.addEventListener('pointerdown', () => { try { if (!d.fullscreenElement) d.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} }, { once: true });
+}
 function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function enviaMini(id, p) {
+  try { const f = pres.document.getElementById(id); if (f && f.contentWindow) f.contentWindow.postMessage(Object.assign({ t: 'mostrar' }, p), '*'); } catch (e) {}
+}
+function atualizaMinis() {
+  if (!pres || pres.closed) return;
+  enviaMini('f-agora', { abertura: !!abertura, idx, preto: $('#preto').classList.contains('on'), visao: $('#visao').classList.contains('on') });
+  enviaMini('f-prox', { abertura: false, idx: Math.min(idx + (abertura ? 0 : 1), PASSOS.length - 1) });
+}
+let rolagemManual = 0, presCena = -1, estadoBarraP = null, mostraBarraP = null;
+/* leva o trecho atual a ~30% da altura do roteiro (como na versão anterior); não puxa de volta por 6 s depois de rolar à mão */
+function rolaAtual(d, forca) {
+  const rot = d.getElementById('rot'), m = d.querySelector('.mk.atual'); if (!m) return;
+  if (!forca && Date.now() - rolagemManual < 6000) return;
+  const alvo = rot.scrollTop + m.getBoundingClientRect().top - rot.getBoundingClientRect().top - rot.clientHeight * .3;
+  rot.scrollTo({ top: Math.max(0, alvo), behavior: 'smooth' });
+}
 function atualizaPres() {
   if (!pres || pres.closed) return;
-  const d = pres.document, [ci, s] = PASSOS[idx], c = CENAS[ci];
-  let k = 0;
-  const html = esc(c.roteiro).replace(/\[\[(.*?)\]\]/g, (m, t) => { const cls = k < s ? 'feito' : k === s ? 'atual' : 'futuro'; return `<span class="mk ${cls}" data-k="${k++}">${t}</span>`; })
-    .split('\n').map(p => `<p>${p}</p>`).join('');
-  d.getElementById('rot').innerHTML = html;
-  d.getElementById('nome').textContent = `${c.id} · ${c.nome}`;
+  const d = pres.document, [ci, s] = PASSOS[idx], c = CENAS[ci], rot = d.getElementById('rot');
+  if (presCena !== ci) {   // só refaz o texto quando a cena muda: dentro da cena apenas troca as marcas (sem pulo na rolagem)
+    let k = 0;
+    rot.innerHTML = esc(c.roteiro).replace(/\[\[(.*?)\]\]/g, (m, t) => `<span class="mk" data-k="${k++}">${t}</span>`).split('\n').map(p => `<p>${p}</p>`).join('');
+    presCena = ci; rot.scrollTop = 0; rolagemManual = 0;
+  }
+  rot.querySelectorAll('.mk').forEach(m => { const k = +m.dataset.k; m.className = 'mk ' + (k < s ? 'feito' : k === s ? 'atual' : 'futuro') + (k === s + 1 ? ' prox' : ''); });
+  rot.querySelectorAll('p').forEach(p => p.classList.toggle('pa', !!p.querySelector('.mk.atual')));
+  d.getElementById('nome').textContent = abertura ? 'Abertura · logo Braufonet' : `${c.id} · ${c.nome}`;
   d.getElementById('pos').textContent = `${SECOES[c.sec]} · clique ${s + 1} de ${c.n}`;
-  d.getElementById('nota').textContent = c.conducao || '—';
-  const px = CENAS[ci + 1]; d.getElementById('prox').textContent = px ? `${px.id} · ${px.nome}` : 'fim da apresentação';
-  const a = d.querySelector('.mk.atual'); if (a) a.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  rolaAtual(d, false);
+  atualizaMinis();
+  if (estadoBarraP) estadoBarraP();
 }
 setInterval(() => {
+  if (setupAtivo && (!pres || pres.closed)) fimSetup();
   if (!pres || pres.closed) return;
   const t = inicio ? Math.floor((Date.now() - inicio) / 1000) : 0;
   pres.document.getElementById('crono').textContent = `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
   pres.document.getElementById('hora').textContent = 'agora: ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  if (estadoBarraP) estadoBarraP();
 }, 1000);
 
 /* comandos */
@@ -1709,13 +2002,14 @@ document.addEventListener('fullscreenchange', () => {
 const preto = () => $('#preto').classList.toggle('on');
 const ajuda = (on) => $('#ajuda').classList.toggle('oculta', on === undefined ? undefined : !on);
 function legenda() { const on = document.body.classList.toggle('leg-on'); $('#b-leg').classList.toggle('leg-ativa', on); }
-const CMD = { legenda, next: proxima, prev: anterior, visao: () => visao(), apresentador: abrePres, tela: telaCheia, preto, ajuda: () => ajuda(true) };
-function teclas(e) {
+const CMD = { instalar: () => pwaClica(), legenda, next: proxima, prev: anterior, visao: () => visao(), apresentador: abrePres, tela: telaCheia, preto, ajuda: () => ajuda(true) };
+function teclas(e, dePres) {
   const k = e.key;
+  if (setupAtivo) return;                                          // telas 1 e 2: só o botão
   if (e.target === selo && k === 'Enter') return;
-  if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(k)) { e.preventDefault(); if (e.repeat && (abertura || transicao)) return; if ($('#preto').classList.contains('on')) preto(); else proxima(); }
+  if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(k)) { e.preventDefault(); if (e.repeat && (abertura || transicao)) return; if ($('#preto').classList.contains('on')) preto(); else proxima(dePres); }
   else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].includes(k)) { e.preventDefault(); if (e.repeat && (abertura || transicao)) return; anterior(); }
-  else if (k === 'Home' && !transicao) vai(0, true);
+  else if (k === 'Home') voltaLogo();
   else if (k === 'End' && !transicao) vai(PASSOS.length - 1, true);
   else if (k === 'Escape' || k === 'o' || k === 'O') { if (!$('#ajuda').classList.contains('oculta')) ajuda(false); else visao(); }
   else if (k === 'b' || k === 'B' || k === '.') preto();
@@ -1728,20 +2022,251 @@ function teclas(e) {
 document.addEventListener('keydown', teclas);
 $('#barra').addEventListener('click', e => { const b = e.target.closest('[data-cmd]'); if (b) CMD[b.dataset.cmd](); });
 $('#ajuda-fechar').onclick = () => ajuda(false);
-palco.addEventListener('click', e => { if (e.target.closest('#visao,#kupim-badge-wrap')) return; proxima(); });
-palco.addEventListener('contextmenu', e => { e.preventDefault(); anterior(); });
+palco.addEventListener('click', e => {
+  if (e.target.closest('#visao,#kupim-badge-wrap')) return;
+  if (CELULAR && Date.now() - deslizou < 500) return;                       // o deslize já tratou este toque
+  if (CELULAR && !abertura && e.clientX < innerWidth / 2) anterior(); else proxima();   // celular: metade esquerda volta, direita avança
+});
+palco.addEventListener('contextmenu', e => { e.preventDefault(); if (!CELULAR) anterior(); });
 
 /* barra aparece com o mouse na parte de baixo; cursor some parado */
 let tBarra, tCursor;
 document.addEventListener('mousemove', e => {
   document.body.classList.remove('cursor-oculto'); clearTimeout(tCursor);
   tCursor = setTimeout(() => document.body.classList.add('cursor-oculto'), 2500);
-  if (innerHeight - e.clientY < 90) { $('#barra').classList.add('on'); clearTimeout(tBarra); tBarra = setTimeout(() => $('#barra').classList.remove('on'), 3000); }
+  if (innerHeight - e.clientY < 90) mostraBarra(3000);
 });
 $('#barra').addEventListener('mouseenter', () => clearTimeout(tBarra));
 
+/* ===================== EXTRAS: celular · dicas do menu · início (logo) · telas 1/2 · PWA ===================== */
+const LS = {
+  get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+  del: k => { try { localStorage.removeItem(k); } catch (e) {} }
+};
+let setupAtivo = false, menuVisto = false, deslizou = 0;
+
+/* seta e brilho dourado: só na primeira tela, na primeira vez (guardado no navegador; abra com ?dica para rever) */
+if (/[?&]dica(?:[=&#]|$)/.test(location.search)) ['ufopiaui-dica-1', 'ufopiaui-dica-2'].forEach(LS.del);
+const dicaAtiva = () => !MINI && !!abertura && !LS.get('ufopiaui-dica-1');
+function dicas() {
+  if (MINI) return;
+  const barra = $('#barra'), aberta = barra.classList.contains('on');
+  $('#seta-menu').classList.toggle('on', dicaAtiva() && !menuVisto && !aberta && !setupAtivo);
+  const b = barra.querySelector('[data-cmd=apresentador]');
+  if (b) b.classList.toggle('pisca', !MINI && !!abertura);   // o botão dourado pisca sempre que estiver na tela da logo
+}
+function mostraBarra(ms) {
+  menuVisto = true;
+  $('#barra').classList.add('on'); clearTimeout(tBarra);
+  tBarra = setTimeout(() => { $('#barra').classList.remove('on'); dicas(); }, ms);
+  dicas();
+}
+
+/* início: volta à logo da Braufonet, mesmo com a apresentação em andamento */
+function abreAbertura() {
+  abertura = document.fullscreenElement ? 'pronta' : 'logo';
+  aberturaEl.classList.remove('fechada');
+  aberturaEl.removeAttribute('aria-hidden');
+  $('#barra-pos').textContent = 'Abertura · Braufonet';
+}
+function voltaLogo() {
+  if (transicao) limpaTransicao();
+  vai(0, true);
+  abreAbertura();
+  atualizaPres(); dicas();
+}
+
+/* celular: aviso para girar */
+function avisoGire() { const g = $('#gire'); if (g) g.classList.toggle('on', CELULAR && !MINI && innerHeight > innerWidth); }
+
+/* telas 1 e 2 (apresentador abriu a janela): fecha as duas */
+function fimSetup() {
+  if (!setupAtivo) return;
+  setupAtivo = false;
+  $('#setup-2').classList.remove('on');
+  try { if (pres && !pres.closed) { const s = pres.document.getElementById('setup'); if (s) s.classList.add('off'); } } catch (e) {}
+  try { if (mostraBarraP) mostraBarraP(4000); } catch (e) {}   // a barra aparece um instante para a pessoa saber que ela existe
+  dicas();
+}
+
+/* ---------- caixa de aviso e mensagem curta ---------- */
+let tToast;
+function aviso(html, ms = 5000, prog) {
+  const t = $('#toast'), tb = t.querySelector('.tb');
+  $('#toast-txt').innerHTML = html;
+  tb.style.display = prog == null ? 'none' : 'block';
+  if (prog != null) tb.firstElementChild.style.width = Math.round(100 * prog) + '%';
+  t.classList.add('on'); clearTimeout(tToast);
+  if (ms) tToast = setTimeout(() => t.classList.remove('on'), ms);
+}
+function caixa(tit, html, botoes) {
+  return new Promise(res => {
+    const m = $('#pwa-modal');
+    $('#pm-tit').textContent = tit; $('#pm-txt').innerHTML = html;
+    const bx = $('#pm-bts'); bx.innerHTML = '';
+    botoes.forEach(([rot, val]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (val ? '' : ' sec'); b.textContent = rot;
+      b.onclick = e => { e.stopPropagation(); m.classList.remove('on'); res(val); }; bx.appendChild(b);
+    });
+    m.classList.add('on');
+  });
+}
+
+/* ---------- PWA: instalar e guardar TUDO (vídeos e imagens) para funcionar 100% offline ---------- */
+const HTTP = /^https?:$/.test(location.protocol);
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const MB = n => (n / 1048576).toFixed(n > 10485760 ? 0 : 1) + ' MB';
+const CACHE_MIDIA = 'ufopiaui-midia-v1', CACHE_NUCLEO = 'ufopiaui-nucleo-v1';
+const chaveUrl = u => new URL(u, location.href).href;
+let lista = null, pedido = null, baixando = false, cancelar = false, pwaCompleto = false, pwaFalta = 0;
+const pwaInstalado = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || (!pedido && !!LS.get('ufopiaui-instalado'));
+
+async function pegaLista() {
+  try { const r = await fetch('arquivos.json', { cache: 'no-store' }); if (r.ok) return lista = await r.json(); } catch (e) {}
+  try { const c = await caches.open(CACHE_NUCLEO), r = await c.match(chaveUrl('arquivos.json')); if (r) return lista = await r.json(); } catch (e) {}
+  return lista;
+}
+async function situacao() {
+  const L = lista || await pegaLista(); if (!L) return null;
+  const midia = L.arquivos.filter(a => /^midia\//.test(a.url));
+  let c = null, idx = {};
+  if (await caches.has(CACHE_MIDIA)) { c = await caches.open(CACHE_MIDIA); const r = await c.match(chaveUrl('__indice_offline')); if (r) idx = await r.json(); }
+  let ok = 0, okB = 0, tot = 0;
+  for (const a of midia) { tot += a.tam; if (c && idx[a.url] === a.h && await c.match(chaveUrl(a.url))) { ok++; okB += a.tam; } }
+  return { L, midia, idx, ok, okB, tot, falta: midia.length - ok };
+}
+async function pwaConfere() {
+  if (!HTTP || !window.caches) return;
+  const s = await situacao(); if (!s) return;
+  pwaCompleto = s.falta === 0; pwaFalta = s.tot - s.okB; pwaUI();
+}
+function pwaUI() {
+  const b = $('#b-inst'); if (!b) return;
+  const inst = pwaInstalado();
+  let tip, dis = false;
+  if (!HTTP) tip = 'Instalar como aplicativo (precisa abrir pelo endereço https do site)';
+  else if (baixando) tip = 'Baixando os arquivos… clique para cancelar';
+  else if (inst && pwaCompleto) { tip = 'Já instalado ✓ — tudo salvo para uso offline'; dis = true; }
+  else if (inst) tip = 'Baixar os arquivos para uso offline' + (pwaFalta ? ' (' + MB(pwaFalta) + ')' : '');
+  else if (pwaCompleto && pedido) tip = 'Arquivos salvos ✓ — clique para concluir a instalação';
+  else tip = 'Instalar o app UFOPiauí 2026 (funciona offline)';
+  b.title = tip; b.setAttribute('aria-label', tip);
+  b.setAttribute('aria-disabled', dis ? 'true' : 'false');
+  b.classList.toggle('baixando', baixando);
+  b.classList.toggle('instalado', dis);   // verde + visto: instalado e tudo salvo para uso offline
+  const tr = b.querySelector('svg path'); if (tr) tr.setAttribute('d', dis ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 4v11M7 11l5 5 5-5M5 20h14');
+}
+async function baixar() {
+  baixando = true; cancelar = false; pwaUI();
+  try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
+  const s = await situacao();
+  if (!s) { baixando = false; pwaUI(); return aviso('Sem conexão com o site: não foi possível baixar agora.', 6000); }
+  const c = await caches.open(CACHE_MIDIA), idx = s.idx, IDX = chaveUrl('__indice_offline');
+  let feito = s.okB, erros = 0, n = 0;
+  for (const a of s.midia) {
+    if (cancelar) break;
+    n++;
+    if (idx[a.url] === a.h && await c.match(chaveUrl(a.url))) continue;
+    aviso(`Baixando ${n}/${s.midia.length}: ${a.url.split('/').pop()}… ${Math.round(100 * feito / s.tot)}%<br><small>Mantenha a conexão e a tela ligadas · clique no botão vermelho para cancelar</small>`, 0, feito / s.tot);
+    try {
+      const r = await fetch(a.url, { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      await c.put(chaveUrl(a.url), r);
+      idx[a.url] = a.h; await c.put(IDX, new Response(JSON.stringify(idx)));
+      feito += a.tam;
+    } catch (e) { erros++; }
+  }
+  baixando = false;
+  await pwaConfere();
+  if (cancelar) aviso('Download cancelado. O que já foi baixado fica guardado.', 6000);
+  else if (!pwaCompleto) aviso(`${erros || pwaFalta ? (erros || 'Alguns') + ' arquivo(s) não baixaram' : 'Faltam arquivos'} — verifique a conexão e clique de novo.`, 8000);
+}
+async function pwaClica() {
+  if (baixando) { cancelar = true; return; }
+  const inst = pwaInstalado();
+  if (inst && pwaCompleto) return aviso('Já instalado ✓ — abra pelo ícone UFOPiauí 2026. Tudo está salvo para uso offline.', 5000);
+  if (!HTTP || !('serviceWorker' in navigator) || !window.caches)
+    return aviso('Para instalar, abra a apresentação pelo endereço <b>https</b> do site. Aberta direto do arquivo, ela já funciona sem internet, mas não vira aplicativo.', 8000);
+  if (pwaCompleto && pedido) {
+    pedido.prompt();
+    const r = await pedido.userChoice.catch(() => ({}));
+    pedido = null; if (r && r.outcome === 'accepted') LS.set('ufopiaui-instalado', '1');
+    return pwaUI();
+  }
+  if (IOS && !inst) return caixa('Instalar no iPhone/iPad', 'No iPhone/iPad a instalação é feita pelo Safari: toque em <b>Compartilhar</b> → <b>Adicionar à Tela de Início</b>. Depois abra o app pelo ícone e toque neste botão de novo para baixar os arquivos (o app guarda os arquivos separado do Safari).', [['Entendi', true]]);
+  const s = await situacao(), falta = s ? s.tot - s.okB : 0;
+  const ok = await caixa(inst ? 'Baixar para uso offline' : 'Instalar como aplicativo',
+    `Para funcionar <b>100% sem internet</b>, vou baixar <b>todos os arquivos da apresentação${falta ? ' (' + MB(falta) + ')' : ''}</b>, incluindo vídeos e imagens, e guardar neste aparelho. Mantenha a conexão e a tela ligadas até terminar.`,
+    [['Cancelar', false], [inst ? 'Baixar' : 'Baixar e instalar', true]]);
+  if (!ok) return;
+  await baixar();
+  if (pwaCompleto && !inst) {
+    if (pedido) aviso('✓ Tudo salvo. Clique no botão vermelho de novo para concluir a instalação.', 9000);
+    else aviso('✓ Tudo salvo para uso offline. Para ter o ícone, use o ícone de instalar na barra de endereço ou o menu ⋮ → Instalar.', 10000);
+  }
+}
+
+function iniciaExtras() {
+  /* miniatura (dentro da tela do apresentador): só mostra o que o apresentador manda */
+  if (MINI) {
+    document.body.classList.add('mini');
+    addEventListener('message', e => {
+      const d = e.data; if (!d || d.t !== 'mostrar') return;
+      if (transicao) limpaTransicao();
+      $('#preto').classList.toggle('on', !!d.preto);
+      visao(!!d.visao);
+      if (d.abertura) { vai(0, true); abreAbertura(); }
+      else vai(Math.max(0, Math.min(PASSOS.length - 1, +d.idx || 0)), true);
+    });
+    return;
+  }
+
+  /* celular: toque, deslizar, menu pela faixa de baixo, tela cheia e rotação */
+  if (CELULAR) {
+    document.body.classList.add('celular');
+    let tx = 0, ty = 0, tt = 0;
+    palco.addEventListener('touchstart', e => { const t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now(); }, { passive: true });
+    palco.addEventListener('touchend', e => {
+      if (e.target.closest('#visao,#kupim-badge-wrap,.med-nav')) return;
+      const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - tt < 900) {
+        deslizou = Date.now();
+        if (dx < 0) proxima(); else anterior();
+      }
+    }, { passive: true });
+    $('#toque-menu').addEventListener('click', e => { e.stopPropagation(); mostraBarra(5000); });
+    $('#b-tela-cel').addEventListener('click', e => { e.stopPropagation(); telaCheia(); });
+    ['resize', 'orientationchange'].forEach(ev => addEventListener(ev, avisoGire));
+    if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', avisoGire);
+    document.addEventListener('fullscreenchange', () => {
+      try { if (document.fullscreenElement) screen.orientation.lock('landscape').catch(() => {}); else screen.orientation.unlock(); } catch (e) {}
+    });
+  }
+  document.addEventListener('fullscreenchange', () => { document.body.classList.toggle('em-tela-cheia', !!document.fullscreenElement); avisoGire(); });
+  avisoGire();
+
+  $('#barra-esconde').addEventListener('click', e => { e.stopPropagation(); clearTimeout(tBarra); $('#barra').classList.remove('on'); dicas(); });
+  $('#v-inicio').addEventListener('click', e => { e.stopPropagation(); visao(false); voltaLogo(); });
+  $('#setup-ok').addEventListener('click', e => { e.stopPropagation(); telaCheia(); fimSetup(); });
+
+  /* PWA */
+  if (HTTP && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(pwaConfere).catch(() => {});
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; LS.del('ufopiaui-instalado'); pwaUI(); });
+  addEventListener('appinstalled', async () => {
+    LS.set('ufopiaui-instalado', '1'); pedido = null; pwaUI();
+    await pwaConfere();
+    if (!pwaCompleto && !baixando) { aviso('Instalado ✓ — baixando todo o conteúdo para funcionar 100% offline…', 6000); baixar(); }   // instalou pelo menu do navegador: baixa tudo junto
+    else aviso('Instalado ✓ — abra pelo ícone UFOPiauí 2026.', 6000);
+  });
+  try { matchMedia('(display-mode: standalone)').addEventListener('change', pwaUI); } catch (e) {}
+  pwaUI(); pwaConfere();
+  dicas();
+}
+
 montaVisao();
 vai(0, true);
+iniciaExtras();
 window.APRES = { CENAS, PASSOS, vai, irCena };
 })();
 </script>

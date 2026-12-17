@@ -1,0 +1,17 @@
+{
+  "name": "UFOPiauí 2026",
+  "short_name": "UFOPiauí 2026",
+  "description": "Apresentação de Alexandre Lauzid (Braufonet) no UFOPiauí 2026. Funciona 100% offline depois de instalada.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#06101C",
+  "theme_color": "#06101C",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
