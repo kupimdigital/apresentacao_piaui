@@ -481,7 +481,8 @@ mark.marca{color:#0b1622;background:linear-gradient(transparent 14%,#ffdd40 14%,
 .med-video.erro .med-erro{opacity:1}
 /* barra de navegação da meditação: só responde ao clique do mouse em cima dela; some junto com o cursor */
 .med-nav{position:absolute;left:140px;right:140px;bottom:150px;height:56px;display:flex;align-items:center;gap:22px;font-family:Plex;font-size:20px;color:#dfe7ee;opacity:0;pointer-events:none;transition:opacity .4s;z-index:2;user-select:none;-webkit-user-select:none}
-body:not(.cursor-oculto) .med-video.on .med-nav{opacity:1;pointer-events:auto}
+body.menu-on .med-video.on .med-nav{opacity:1;pointer-events:auto}
+.med-nav .alvo{touch-action:none}
 .cena.med-espera .med-nav{opacity:0!important;pointer-events:none!important}
 .med-nav .alvo{flex:1;height:56px;display:flex;align-items:center;position:relative;cursor:pointer}
 .med-nav .trilho{width:100%;height:6px;background:rgba(255,255,255,.22);border-radius:3px;position:relative;transition:height .15s}
@@ -1152,6 +1153,7 @@ C({ id: '14b', sec: 4, nome: 'Meditação guiada: um momento de presença', med:
   },
   medNavAtualiza(T) {
     const nav = this.el.querySelector('.med-nav'); if (!nav) return;
+    if (T === undefined && this._arrasta) return;                      // arrastando: o tempo do vídeo não puxa a bolinha de volta
     const tot = this.medTotal(); if (T === undefined) T = this.medTempo();
     this.medLegenda(T);
     const f = tot ? Math.max(0, Math.min(1, T / tot)) : 0, mmss = x => { x = Math.max(0, Math.floor(x)); return Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); };
@@ -1268,7 +1270,7 @@ C({ id: 'P1', sec: 5, nome: 'Palestrante · Muito obrigado e créditos', badgeSt
     <!-- o slide original tinha mais um grupo (cortado no print): incluir aqui quando o texto chegar -->
     <div class="cr-fim"><div class="cred-grupo">Apresentação</div><div class="k-nome">Kupim Digital</div><div class="k-site">kupimdigital.com.br</div></div>
   </div></div>
-  <div class="abs cr-logo" data-s="7" data-a="zoom" style="${P(0, 300, 1920)}"><img src="midia/logo_braufonet.webp" alt="Braufonet"><img class="cr-nt" src="midia/logo_nova_terra.svg" alt="Nova Terra"></div>`,
+  <div class="abs cr-logo" data-s="7" data-a="zoom" style="${P(0, 300, 1920)}"><img src="midia/logo_braufonet.webp" alt="Braufonet"></div>`,
   roteiro: `[[Para finalizar, gostaria de deixar registrado um pouco da minha trajetória.]]
 Sou pesquisador de Fenômenos Anômalos Não Identificados (FANI/UAP) desde a década de 1970.
 Sou presidente da Rede Brasileira de Ufologia, a Braufonet, membro da Comissão Brasileira de Ufólogos – CBU e organizador de mais de 15 eventos dedicados à ufologia.
@@ -1287,13 +1289,17 @@ Acredito que o futuro da ufologia depende da nossa capacidade de trabalhar com s
     const lista = coluna.querySelector('.cr-in');
     const assinatura = lista.querySelector('.cr-fim');
     if (this._an) { this._an.cancel(); this._an = null; }
+    if (this._an2) { this._an2.cancel(); this._an2 = null; }
     this._cc = 0; this._rapido = false;
     const expande = on => { coluna.classList.toggle('expande', on); esquerda.classList.toggle('sai', on); };
     const altura = coluna.clientHeight;
     const entrada = altura - assinatura.offsetTop;
     const centro = (altura - assinatura.offsetHeight) / 2 - assinatura.offsetTop;
+    const saida = centro + assinatura.offsetTop + 40;           // quanto os nomes ainda sobem até sair da tela, com a assinatura parada no meio
+    assinatura.style.transform = '';
     expande(s > this.creditosStep);
-    lista.style.transform = `translateY(${s > this.creditosStep ? centro : altura}px)`;
+    lista.style.transform = `translateY(${s > this.creditosStep ? centro - saida : altura}px)`;
+    if (s > this.creditosStep) assinatura.style.transform = `translateY(${saida}px)`;   // depois dos créditos: só a assinatura fica
     if (s !== this.creditosStep) return;
 
     const rola = (de, ate) => lista.animate(
@@ -1307,11 +1313,20 @@ Acredito que o futuro da ufologia depende da nossa capacidade de trabalhar com s
       const chegada = this._an = rola(entrada, centro);
       if (this._rapido) chegada.updatePlaybackRate(8);
       subida.cancel();
-      chegada.onfinish = () => { if (this._an === chegada) vai(idx + 1); };
+      chegada.onfinish = () => {
+        if (this._an !== chegada) return;
+        // os nomes continuam subindo e saem da tela; a assinatura fica fixa no meio
+        const dur = saida / 75 * 1000, op = { duration: dur, easing: 'linear', fill: 'forwards' };
+        const nomes = this._an = lista.animate([{ transform: `translateY(${centro}px)` }, { transform: `translateY(${centro - saida}px)` }], op);
+        const fixa = this._an2 = assinatura.animate([{ transform: 'translateY(0px)' }, { transform: `translateY(${saida}px)` }], op);
+        if (this._rapido) { nomes.updatePlaybackRate(8); fixa.updatePlaybackRate(8); }
+        chegada.cancel();
+        nomes.onfinish = () => { if (this._an === nomes) vai(idx + 1); };
+      };
     };
   },
   /* 5 avanços durante os créditos: acelera a rolagem até a assinatura da Kupim Digital */
-  acelera() { this._rapido = true; if (this._an) this._an.updatePlaybackRate(8); }
+  acelera() { this._rapido = true; if (this._an) this._an.updatePlaybackRate(8); if (this._an2) this._an2.updatePlaybackRate(8); }
 });
 
 /* fundos de imagem (do PPTX) por cena + numeração sequencial das cenas */
@@ -1477,11 +1492,27 @@ CENAS.forEach(c => {
   const fracao = e => { const r = alvo.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
   ['click', 'mousedown', 'mouseup', 'pointerdown', 'pointerup', 'dblclick'].forEach(t => nav.addEventListener(t, e => e.stopPropagation()));
   nav.addEventListener('contextmenu', e => { e.preventDefault(); e.stopPropagation(); });
-  alvo.addEventListener('click', e => { if (CENAS[cenaAtual] === c && PASSOS[idx][1] === 1) c.medSalta(fracao(e) * c.medTotal()); });
-  alvo.addEventListener('mousemove', e => {
-    const f = fracao(e), x = Math.floor(f * c.medTotal());
-    dica.style.left = (f * 100) + '%'; dica.textContent = Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
+  const dicaEm = f => { const x = Math.floor(f * c.medTotal()); dica.style.left = (f * 100) + '%'; dica.textContent = Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); };
+  alvo.addEventListener('mousemove', e => dicaEm(fracao(e)));
+  /* clicar ou arrastar na barra: a bolinha e o tempo acompanham; o vídeo salta ao soltar */
+  const medNoPasso = () => CENAS[cenaAtual] === c && PASSOS[idx][1] === 1;
+  alvo.addEventListener('pointerdown', e => {
+    if (!medNoPasso()) return;
+    c._arrasta = true; clearTimeout(tBarra);
+    try { alvo.setPointerCapture(e.pointerId); } catch (x) {}
+    const f = fracao(e); c.medNavAtualiza(f * c.medTotal()); dicaEm(f);
   });
+  alvo.addEventListener('pointermove', e => { if (!c._arrasta) return; const f = fracao(e); c.medNavAtualiza(f * c.medTotal()); dicaEm(f); });
+  alvo.addEventListener('pointerup', e => {
+    if (!c._arrasta) return;
+    c._arrasta = false;
+    try { alvo.releasePointerCapture(e.pointerId); } catch (x) {}
+    if (medNoPasso()) c.medSalta(fracao(e) * c.medTotal());
+    mostraBarra(2500);
+  });
+  alvo.addEventListener('pointercancel', () => { c._arrasta = false; c.medNavAtualiza(); });
+  nav.addEventListener('mouseenter', () => clearTimeout(tBarra));                                   // mouse sobre a barra: o menu não some
+  nav.addEventListener('mouseleave', () => { if ($('#barra').classList.contains('on')) mostraBarra(2000); });
 });
 
 function aplica(c, s, instantaneo) {
@@ -1726,7 +1757,14 @@ function fechaAbertura() {
   if (!MINI) { LS.set('ufopiaui-dica-1', '1'); dicas(); }   // a seta e o brilho dourado só valem na primeira vez na primeira tela
 }
 
+/* tela cheia: no aplicativo (.exe) é a nativa do Windows (o Esc não sai dela); no navegador é a do HTML */
+const APP = (!MINI && window.appBridge) || null;
+let appCheia = false, appCheiaPres = false;
+if (APP) APP.aoMudar(s => { appCheia = !!s.principal; appCheiaPres = !!s.apresentador; document.body.classList.toggle('em-tela-cheia', appCheia); avisoGire(); if (estadoBarraP) estadoBarraP(); });
+const estaCheia = () => appCheia || !!(document.fullscreenElement || document.webkitFullscreenElement);
+const sairCheia = () => { if (APP) APP.cheia('esta', false); else if (document.exitFullscreen) document.exitFullscreen(); };
 function pedeTelaCheia() {
+  if (APP) { APP.cheia('esta', true); return Promise.resolve(); }
   const el = document.documentElement, f = el.requestFullscreen || el.webkitRequestFullscreen;
   if (!f) return Promise.reject(new Error('sem tela cheia'));
   try { const r = f.call(el); return r && r.then ? r : Promise.resolve(); } catch (e) { return Promise.reject(e); }
@@ -1735,7 +1773,7 @@ function proxima(dePres) {
   if (abertura) {
     /* na logo: o primeiro avançar só liga a tela cheia (sem passar o slide); já em tela cheia, avança.
        Se vier do painel do apresentador (outra janela) ou se o aparelho não tiver tela cheia, avança direto. */
-    if (!document.fullscreenElement && !document.webkitFullscreenElement && !dePres) {
+    if (!estaCheia() && !dePres) {
       pedeTelaCheia().catch(() => { if (abertura) vai(0, true); });
       return;
     }
@@ -1748,7 +1786,7 @@ function proxima(dePres) {
     c._cm = (c._cm || []).filter(x => t - x < 4000); c._cm.push(t);
     if (c._cm.length >= 5) { c._cm = []; vai(idx + 1); } else c.medAlterna();
   }
-  else if (idx === PASSOS.length - 1) { if (++fimCliques >= 3 && document.fullscreenElement) document.exitFullscreen(); }
+  else if (idx === PASSOS.length - 1) { if (++fimCliques >= 3 && estaCheia()) sairCheia(); }
   else mudaPasso(idx + 1);
 }
 function anterior() {
@@ -1798,6 +1836,8 @@ function abrePres() {
   h1{font:600 22px Oswald,Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#7BE8F0}h2{font:500 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:#93A3B6;margin-bottom:6px}
   .mini{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000;border:1px solid #1d3a52;border-radius:4px}.mini.p{width:55%}
   .mini iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;pointer-events:none}
+  .toque{position:absolute;inset:0;z-index:3;cursor:pointer;touch-action:none}#m-agora:hover{outline:2px solid #12C6D3;outline-offset:2px}
+  .dica-m{position:absolute;left:8px;top:8px;z-index:4;pointer-events:none;font:600 12px Inter,system-ui,sans-serif;color:#00121a;background:#7BE8F0;padding:2px 8px;border-radius:3px;opacity:0;transition:opacity .2s}#m-agora:hover .dica-m{opacity:1}
   .tempo{display:flex;align-items:baseline;gap:14px}.big{font:600 34px ui-monospace,monospace;color:#fff}
   /* barra retrátil: mesmo visual e ordem do menu da apresentação */
   #barra{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);display:flex;align-items:center;gap:6px;padding:8px 10px;background:rgba(8,19,31,.92);border:1px solid rgba(18,198,211,.4);border-radius:12px;z-index:30;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
@@ -1832,7 +1872,7 @@ function abrePres() {
   .su-btn{position:relative;font:600 clamp(16px,2.8vh,28px) Oswald,Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:.7em 1.8em;border-radius:12px;border:2px solid #FFD84A;background:#FFD84A;color:#3A0D17;cursor:pointer}
   </style></head><body><div id="rot"></div><aside>
   <div class="info"><h2>Cena</h2><h1 id="nome"></h1><div id="pos" style="color:#93A3B6;margin-top:4px;font-size:14px"></div></div>
-  <div><h2>Na tela agora</h2><div class="mini" id="m-agora"><iframe id="f-agora" src="${urlMini()}"></iframe></div></div>
+  <div><h2>Na tela agora</h2><div class="mini" id="m-agora"><iframe id="f-agora" src="${urlMini()}"></iframe><div class="toque" id="toque" title="Clique = clique no projetor · botão direito = voltar · arraste a barra da meditação"></div><div class="dica-m">clique aqui = clique no projetor</div></div></div>
   <div><h2>Próximo clique</h2><div class="mini p" id="m-prox"><iframe id="f-prox" src="${urlMini()}"></iframe></div></div>
   <div class="tempo"><div><h2>Tempo de palestra</h2><div class="big" id="crono">00:00</div></div><div id="hora" style="color:#93A3B6"></div></div>
   </aside>
@@ -1900,12 +1940,40 @@ function abrePres() {
     P('b-preto').classList.toggle('lig', $('#preto').classList.contains('on'));
     P('b-visao').classList.toggle('lig', $('#visao').classList.contains('on'));
     P('b-leg').classList.toggle('leg-ativa', document.body.classList.contains('leg-on'));
-    const f = !!D.fullscreenElement;
+    const f = APP ? appCheiaPres : !!D.fullscreenElement;
     if (f !== fsOn) { fsOn = f; P('b-tela').innerHTML = f ? ICO_SAI : ICO_ENT; P('b-tela').title = f ? 'Sair da tela cheia (F)' : 'Tela cheia desta janela (F)'; }
   } catch (e) {} };
   D.addEventListener('fullscreenchange', estadoBarraP);
-  const telaCheiaP = () => { try { D.fullscreenElement ? D.exitFullscreen() : D.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
+  const telaCheiaP = () => { if (APP) return APP.cheia('apresentador', 'alterna'); try { D.fullscreenElement ? D.exitFullscreen() : D.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
+  D.addEventListener('fullscreenchange', () => { try { const kb = pres.navigator.keyboard; if (kb && kb.lock) { if (D.fullscreenElement) kb.lock(['Escape']).catch(() => {}); else kb.unlock(); } } catch (e) {} });   // Esc não sai da tela cheia (segurar ~2 s ainda sai, regra do navegador)
   const apos = () => { atualizaMinis(); estadoBarraP(); mostraB(3000); };
+  /* clicar na miniatura = clicar no projetor (esquerdo avança, direito volta); com a barra da meditação à vista, clicar/arrastar nela posiciona o vídeo */
+  const TQ = P('toque'); let arr = null;
+  const noMain = e => { const r = TQ.getBoundingClientRect(), pr = palco.getBoundingClientRect(); return { cx: pr.left + (e.clientX - r.left) / r.width * pr.width, cy: pr.top + (e.clientY - r.top) / r.height * pr.height, fy: (e.clientY - r.top) / r.height }; };
+  const sobreAlvo = (m, q) => { const r = m.a.getBoundingClientRect(); return q.cx >= r.left - 24 && q.cx <= r.right + 24 && q.cy >= r.top - 28 && q.cy <= r.bottom + 28; };
+  const ptr = (el, tipo, q) => el.dispatchEvent(new PointerEvent(tipo, { bubbles: true, cancelable: true, clientX: q.cx, clientY: q.cy, pointerId: 1, pointerType: 'mouse', isPrimary: true, button: 0 }));
+  TQ.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    const m = alvoMed(), q = noMain(e);
+    if (m && menuAcesa() && sobreAlvo(m, q)) { arr = m; try { TQ.setPointerCapture(e.pointerId); } catch (x) {} ptr(m.a, 'pointerdown', q); mostraMenuMini(); enviaMed(); }
+  });
+  TQ.addEventListener('pointermove', e => {
+    const q = noMain(e);
+    if (arr) { ptr(arr.a, 'pointermove', q); mostraMenuMini(); enviaMed(); return; }
+    const m = alvoMed();
+    if (q.fy > .9 || (m && menuAcesa() && sobreAlvo(m, q))) mostraMenuMini();   // mesmo gatilho do menu: parte de baixo da tela
+  });
+  TQ.addEventListener('pointerup', e => {
+    if (e.button !== 0) return;
+    const q = noMain(e);
+    if (arr) { ptr(arr.a, 'pointerup', q); try { TQ.releasePointerCapture(e.pointerId); } catch (x) {} arr = null; mostraMenuMini(); setTimeout(() => { enviaMed(); apos(); }, 120); return; }
+    const el = document.elementFromPoint(q.cx, q.cy);
+    if (el && el.closest('#visao,#kupim-badge-wrap')) el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: q.cx, clientY: q.cy }));
+    else proxima(true);
+    setTimeout(apos, 80);
+  });
+  TQ.addEventListener('pointercancel', () => { arr = null; });
+  TQ.addEventListener('contextmenu', e => { e.preventDefault(); anterior(); setTimeout(apos, 80); });
   P('b-prev').onclick = () => { anterior(); entraFoco(); };
   P('b-next').onclick = () => { proxima(true); entraFoco(); };
   P('b-menos').onclick = () => { poeFs(fs - 2, true); mostraB(3000); };
@@ -1917,13 +1985,12 @@ function abrePres() {
   D.addEventListener('keydown', e => {
     const k = e.key;
     if (setupAtivo) return;
-    if (k === 'f' || k === 'F') { e.preventDefault(); telaCheiaP(); return; }
+    if (k === 'f' || k === 'F') { e.preventDefault(); if (!fsOn) telaCheiaP(); return; }
     if (k === '+' || k === '=') { poeFs(fs + 2, true); return; }
     if (k === '-' || k === '_') { poeFs(fs - 2, true); return; }
-    if (k === 'Escape') return;                                   // Esc só sai da tela cheia do navegador; não abre a visão geral
     if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown', 'ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].includes(k)) entraFoco();
     teclas(e, true);
-    setTimeout(estadoBarraP, 60);
+    setTimeout(() => { atualizaMinis(); estadoBarraP(); }, 60);
   });
   const escalaMinis = () => { try { ['m-agora', 'm-prox'].forEach(id => { const m = pres.document.getElementById(id); m.firstElementChild.style.transform = `scale(${m.clientWidth / 1920})`; }); } catch (e) {} };
   pres.addEventListener('resize', escalaMinis); escalaMinis();
@@ -1945,8 +2012,8 @@ function mostraSetup(novo) {
     : 'Após posicionar as duas telas, clique no botão <b>“Iniciar apresentação”</b> para continuar. As telas entram em tela cheia e a apresentação começa na tela com a logo da Braufonet.';
   [m, sp].forEach(el => { el.querySelector('.su-txt').innerHTML = txt; });
   $('#setup-ok').textContent = rot; okP.textContent = rot;
-  okP.onclick = () => { try { pres.document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} fimSetup(); };
-  if (novo) d.addEventListener('pointerdown', () => { try { if (!d.fullscreenElement) d.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} }, { once: true });
+  okP.onclick = () => { if (APP) APP.cheia('todas', true); else { try { pres.document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} } fimSetup(); };
+  if (novo && !APP) d.addEventListener('pointerdown', () => { try { if (!d.fullscreenElement) d.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} }, { once: true });
 }
 function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 function enviaMini(id, p) {
@@ -1954,10 +2021,25 @@ function enviaMini(id, p) {
 }
 function atualizaMinis() {
   if (!pres || pres.closed) return;
-  enviaMini('f-agora', { abertura: !!abertura, idx, preto: $('#preto').classList.contains('on'), visao: $('#visao').classList.contains('on') });
+  enviaMini('f-agora', { abertura: !!abertura, idx, preto: $('#preto').classList.contains('on'), visao: $('#visao').classList.contains('on'), menu: menuAcesa(), med: medDados() });
   enviaMini('f-prox', { abertura: false, idx: Math.min(idx + (abertura ? 0 : 1), PASSOS.length - 1) });
 }
 let rolagemManual = 0, presCena = -1, estadoBarraP = null, mostraBarraP = null;
+/* barra da meditação espelhada na miniatura do apresentador */
+let menuMini = false, tMenuMini = 0;
+function alvoMed() { const c = CENAS[cenaAtual]; if (!c || !c.med || PASSOS[idx][1] !== 1) return null; const a = c.el.querySelector('.med-nav .alvo'); return a ? { c, a } : null; }
+function medDados() { const m = alvoMed(); if (!m) return null; const f = (parseFloat(m.c.el.querySelector('.med-nav .cheio').style.width) || 0) / 100; return { T: f * m.c.medTotal(), tot: m.c.medTotal() }; }
+const menuAcesa = () => menuMini || $('#barra').classList.contains('on');
+function enviaMenu() { enviaMini('f-agora', { t: 'menu', v: menuAcesa() }); }
+function enviaMed() { const d = medDados(); if (d) enviaMini('f-agora', Object.assign({ t: 'med' }, d)); }
+function mostraMenuMini() { menuMini = true; clearTimeout(tMenuMini); tMenuMini = setTimeout(() => { menuMini = false; enviaMenu(); }, 3000); enviaMenu(); }
+function medMini(d) {   // (dentro da miniatura) desenha a posição do vídeo que o projetor informou
+  const c = CENAS[cenaAtual]; if (!d || !c || !c.med) return;
+  const nav = c.el.querySelector('.med-nav'); if (!nav) return;
+  const f = d.tot ? Math.max(0, Math.min(1, d.T / d.tot)) : 0, mmss = x => { x = Math.max(0, Math.floor(x)); return Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); };
+  nav.querySelector('.cheio').style.width = (f * 100) + '%'; nav.querySelector('.ponta').style.left = (f * 100) + '%';
+  nav.querySelector('.tempo').textContent = mmss(d.T) + ' / ' + mmss(d.tot);
+}
 /* leva o trecho atual a ~30% da altura do roteiro (como na versão anterior); não puxa de volta por 6 s depois de rolar à mão */
 function rolaAtual(d, forca) {
   const rot = d.getElementById('rot'), m = d.querySelector('.mk.atual'); if (!m) return;
@@ -1988,10 +2070,13 @@ setInterval(() => {
   pres.document.getElementById('crono').textContent = `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
   pres.document.getElementById('hora').textContent = 'agora: ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
   if (estadoBarraP) estadoBarraP();
+  enviaMed();
 }, 1000);
 
 /* comandos */
-function telaCheia() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+function telaCheia() { if (APP) return APP.cheia('esta', 'alterna'); document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+/* Iniciar/Continuar: no .exe as duas janelas ficam cheias ao mesmo tempo; no navegador cada janela só libera a própria tela cheia */
+function iniciaTelas() { if (APP) APP.cheia('todas', true); else if (!estaCheia()) telaCheia(); }
 /* em tela cheia, o Esc não sai dela (só o botão do menu de baixo): a tecla fica "travada" para a apresentação
    — funciona no Chrome e no Edge; nesses navegadores, segurar o Esc por ~2 s ainda sai, por segurança do próprio navegador */
 document.addEventListener('fullscreenchange', () => {
@@ -2014,7 +2099,7 @@ function teclas(e, dePres) {
   else if (k === 'Escape' || k === 'o' || k === 'O') { if (!$('#ajuda').classList.contains('oculta')) ajuda(false); else visao(); }
   else if (k === 'b' || k === 'B' || k === '.') preto();
   else if (k === 'p' || k === 'P') abrePres();
-  else if (k === 'f' || k === 'F') telaCheia();
+  else if (k === 'f' || k === 'F') { if (!estaCheia()) telaCheia(); }   // F só entra na tela cheia; para sair, só o botão do menu
   else if (k === 'h' || k === 'H') ajuda();
   else if (k === 'e' || k === 'E') { const c = CENAS[cenaAtual]; if (c && c.med && PASSOS[idx][1] === 1) vai(idx + 1); }
   else if (k === 'k' || k === 'K') { const c = CENAS[cenaAtual]; if (c && c.med && PASSOS[idx][1] === 1) c.medAlterna(); }
@@ -2037,6 +2122,8 @@ document.addEventListener('mousemove', e => {
   if (innerHeight - e.clientY < 90) mostraBarra(3000);
 });
 $('#barra').addEventListener('mouseenter', () => clearTimeout(tBarra));
+/* a barra da meditação aparece e some junto com o menu */
+new MutationObserver(() => { document.body.classList.toggle('menu-on', $('#barra').classList.contains('on')); enviaMenu(); }).observe($('#barra'), { attributes: true, attributeFilter: ['class'] });
 
 /* ===================== EXTRAS: celular · dicas do menu · início (logo) · telas 1/2 · PWA ===================== */
 const LS = {
@@ -2065,7 +2152,7 @@ function mostraBarra(ms) {
 
 /* início: volta à logo da Braufonet, mesmo com a apresentação em andamento */
 function abreAbertura() {
-  abertura = document.fullscreenElement ? 'pronta' : 'logo';
+  abertura = estaCheia() ? 'pronta' : 'logo';
   aberturaEl.classList.remove('fechada');
   aberturaEl.removeAttribute('aria-hidden');
   $('#barra-pos').textContent = 'Abertura · Braufonet';
@@ -2212,12 +2299,17 @@ function iniciaExtras() {
   if (MINI) {
     document.body.classList.add('mini');
     addEventListener('message', e => {
-      const d = e.data; if (!d || d.t !== 'mostrar') return;
+      const d = e.data; if (!d) return;
+      if (d.t === 'menu') { document.body.classList.toggle('menu-on', !!d.v); return; }
+      if (d.t === 'med') { medMini(d); return; }
+      if (d.t !== 'mostrar') return;
       if (transicao) limpaTransicao();
       $('#preto').classList.toggle('on', !!d.preto);
       visao(!!d.visao);
       if (d.abertura) { vai(0, true); abreAbertura(); }
       else vai(Math.max(0, Math.min(PASSOS.length - 1, +d.idx || 0)), true);
+      document.body.classList.toggle('menu-on', !!d.menu);
+      medMini(d.med);
     });
     return;
   }
@@ -2248,7 +2340,7 @@ function iniciaExtras() {
 
   $('#barra-esconde').addEventListener('click', e => { e.stopPropagation(); clearTimeout(tBarra); $('#barra').classList.remove('on'); dicas(); });
   $('#v-inicio').addEventListener('click', e => { e.stopPropagation(); visao(false); voltaLogo(); });
-  $('#setup-ok').addEventListener('click', e => { e.stopPropagation(); telaCheia(); fimSetup(); });
+  $('#setup-ok').addEventListener('click', e => { e.stopPropagation(); iniciaTelas(); fimSetup(); });
 
   /* PWA */
   if (HTTP && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(pwaConfere).catch(() => {});

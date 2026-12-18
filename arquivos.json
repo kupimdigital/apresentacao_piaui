@@ -1,6 +1,6 @@
 {
- "versao": "8717d1c30c",
- "data": "2026-12-17T20:23",
+ "versao": "dd86fdb042",
+ "data": "2026-12-18T19:26",
  "arquivos": [
   {
    "url": "icones/apple-touch-icon.png",
@@ -24,8 +24,8 @@
   },
   {
    "url": "index.html",
-   "tam": 434958,
-   "h": "91e2c5b15525"
+   "tam": 443300,
+   "h": "432e90b060be"
   },
   {
    "url": "manifest.webmanifest",
